@@ -1,0 +1,12 @@
+{
+  "name": "opspulse-dashboard",
+  "version": "1.0.0",
+  "description": "OpsPulse Kubernetes monitoring dashboard",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

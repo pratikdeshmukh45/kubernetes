@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: opspulse-dashboard
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: opspulse-dashboard
+
+  template:
+    metadata:
+      labels:
+        app: opspulse-dashboard
+
+    spec:
+      containers:
+        - name: opspulse-dashboard
+          image: opspulse-dashboard:v2
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 3000
+
+          env:
+            - name: PORT
+              value: "3000"
+
+            - name: BACKEND_URL
+              value: "http://opspulse-service"
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+
+            limits:
+              cpu: "300m"
+              memory: "128Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 15

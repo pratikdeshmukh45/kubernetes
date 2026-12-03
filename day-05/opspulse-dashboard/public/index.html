@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpsPulse | System Monitoring</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-logo">O</div>
+      <div>
+        <h2>OpsPulse</h2>
+        <p>System Monitoring Dashboard</p>
+      </div>
+    </div>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="#services">Services</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <div>
+        <h1>Health Dashboard</h1>
+        <p>Monitor the health of your services in real time</p>
+      </div>
+      <div class="actions">
+        <span id="lastUpdated">Waiting for data...</span>
+        <button id="refreshButton" aria-label="Refresh dashboard">
+          ↻ Refresh
+        </button>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary-card">
+        <p>Total services</p>
+        <h2 id="totalCount">--</h2>
+      </article>
+      <article class="summary-card">
+        <p>Healthy</p>
+        <h2 id="healthyCount" class="green">--</h2>
+      </article>
+      <article class="summary-card">
+        <p>Degraded</p>
+        <h2 id="degradedCount" class="orange">--</h2>
+      </article>
+      <article class="summary-card">
+        <p>Unhealthy</p>
+        <h2 id="unhealthyCount" class="red">--</h2>
+      </article>
+    </section>
+
+    <section class="toolbar">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search services..."
+        aria-label="Search services"
+      >
+
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="ALL">All statuses</option>
+        <option value="UP">Healthy</option>
+        <option value="DEGRADED">Degraded</option>
+        <option value="DOWN">Unhealthy</option>
+      </select>
+
+      <select id="sortSelect" aria-label="Sort services">
+        <option value="name">Sort by name</option>
+        <option value="status">Sort by status</option>
+      </select>
+    </section>
+
+    <section id="services" class="services-section">
+      <div class="section-heading">
+        <h2>Service Endpoints</h2>
+        <span id="resultCount">Loading...</span>
+      </div>
+
+      <div id="serviceGrid" class="service-grid">
+        <p class="loading">Loading service information...</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>OpsPulse Monitoring Platform · Powered by Kubernetes</p>
+    </footer>
+  </main>
+</body>
+</html>
